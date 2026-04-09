@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""
+Main application for {{ project_name }}.
+
+{{ project_description }}
+"""
+
+import os
+import sys
+import logging
+from pathlib import Path
+from typing import Dict, Any, Optional
+
+# Add project root to Python path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('logs/application.log'),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+
+class {{ project_name | camel_case }}App:
+    """Main application class for {{ project_name }}."""
+
+    def __init__(self):
+        """Initialize the application."""
+        self.config = self._load_config()
+        self.setup_complete = False
+
+    def _load_config(self) -> Dict[str, Any]:
+        """Load application configuration."""
+        # TODO: Load configuration from file or environment
+        return {
+            'project_name': '{{ project_name }}',
+            'description': '{{ project_description }}',
+            'version': '1.0.0',
+            'environment': os.getenv('ENVIRONMENT', 'development')
+        }
+
+    def setup(self) -> bool:
+        """Setup application environment."""
+        try:
+            logger.info("Setting up application environment...")
+
+            # Create necessary directories
+            directories = ['logs', 'data', 'output']
+            for directory in directories:
+                Path(directory).mkdir(exist_ok=True)
+
+            # Validate dependencies
+            self._validate_dependencies()
+
+            # Load skills and capabilities
+            self._load_skills()
+
+            self.setup_complete = True
+            logger.info("Application setup completed successfully")
+            return True
+
+        except Exception as e:
+            logger.error(f"Setup failed: {e}")
+            return False
+
+    def _validate_dependencies(self) -> None:
+        """Validate that all dependencies are available."""
+        # Check Python version
+        required_python = (3, 12)
+        if sys.version_info < required_python:
+            raise RuntimeError(
+                f"Python {required_python[0]}.{required_python[1]}+ required. "
+                f"Current version: {sys.version_info[0]}.{sys.version_info[1]}"
+            )
+
+        # TODO: Check other dependencies
+        logger.info("Dependencies validated successfully")
+
+    def _load_skills(self) -> None:
+        """Load available skills and capabilities."""
+        # TODO: Implement skill loading from .claude/skills/
+        self.skills = {
+            'core': {
+                'description': 'Basic file operations and system commands',
+                'enabled': True
+            },
+            'documentation': {
+                'description': 'Documentation generation and management',
+                'enabled': True
+            }
+        }
+        logger.info(f"Loaded {len(self.skills)} skills")
+
+    def run(self, input_data: Optional[Dict] = None) -> Dict:
+        """Run the main application logic."""
+        if not self.setup_complete:
+            if not self.setup():
+                return {'success': False, 'error': 'Setup failed'}
+
+        try:
+            logger.info("Starting application execution...")
+
+            # Process input data
+            processed_data = self._process_input(input_data or {})
+
+            # Execute main logic
+            result = self._execute_main_logic(processed_data)
+
+            logger.info("Application execution completed successfully")
+            return {
+                'success': True,
+                'result': result,
+                'processing_time': 'TODO: Add timing'
+            }
+
+        except Exception as e:
+            logger.error(f"Execution failed: {e}")
+            return {
+                'success': False,
+                'error': str(e),
+                'processing_time': 'TODO: Add timing'
+            }
+
+    def _process_input(self, input_data: Dict) -> Dict:
+        """Process and validate input data."""
+        # TODO: Implement input validation and processing
+        logger.info(f"Processing input data: {input_data}")
+        return input_data
+
+    def _execute_main_logic(self, data: Dict) -> Any:
+        """Execute the main application logic."""
+        # TODO: Implement main application logic
+        logger.info("Executing main application logic")
+        return {
+            'processed': True,
+            'data': data,
+            'timestamp': '2026-04-09T00:00:00Z'  # TODO: Use actual timestamp
+        }
+
+    def generate_documentation(self) -> bool:
+        """Generate project documentation."""
+        try:
+            logger.info("Generating documentation...")
+
+            # TODO: Implement documentation generation
+            # This could use Claude to update CLAUDE.md and AGENTS.md
+
+            logger.info("Documentation generated successfully")
+            return True
+
+        except Exception as e:
+            logger.error(f"Documentation generation failed: {e}")
+            return False
+
+
+def main():
+    """Main entry point for the application."""
+    app = {{ project_name | camel_case }}App()
+
+    # Handle command line arguments
+    if len(sys.argv) > 1:
+        if sys.argv[1] == '--setup':
+            success = app.setup()
+            sys.exit(0 if success else 1)
+        elif sys.argv[1] == '--docs':
+            success = app.generate_documentation()
+            sys.exit(0 if success else 1)
+        elif sys.argv[1] == '--help':
+            print_help()
+            sys.exit(0)
+
+    # Run the application
+    result = app.run()
+
+    if result['success']:
+        print("Application completed successfully")
+        sys.exit(0)
+    else:
+        print(f"Application failed: {result.get('error', 'Unknown error')}")
+        sys.exit(1)
+
+
+def print_help():
+    """Print usage help."""
+    help_text = """
+{{ project_name }} - {{ project_description }}
+
+Usage:
+  python src/main.py [options]
+
+Options:
+  --setup      Setup application environment
+  --docs       Generate documentation
+  --help       Show this help message
+
+Examples:
+  python src/main.py --setup
+  python src/main.py --docs
+  python src/main.py
+"""
+    print(help_text)
+
+
+if __name__ == "__main__":
+    main()

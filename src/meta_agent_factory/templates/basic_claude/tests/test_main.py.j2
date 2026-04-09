@@ -1,0 +1,183 @@
+"""
+Tests for {{ project_name }} application.
+"""
+
+import pytest
+import sys
+from pathlib import Path
+
+# Add project root to Python path
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
+# Import the application
+from src.main import {{ project_name | camel_case }}App
+
+
+class Test{{ project_name | camel_case }}App:
+    """Test cases for the main application."""
+
+    def test_app_initialization(self):
+        """Test that the app initializes correctly."""
+        app = {{ project_name | camel_case }}App()
+        assert app is not None
+        assert hasattr(app, 'config')
+        assert app.config['project_name'] == '{{ project_name }}'
+
+    def test_config_loading(self):
+        """Test that configuration is loaded correctly."""
+        app = {{ project_name | camel_case }}App()
+        config = app._load_config()
+
+        assert 'project_name' in config
+        assert 'description' in config
+        assert 'version' in config
+        assert 'environment' in config
+
+        assert config['project_name'] == '{{ project_name }}'
+        assert config['description'] == '{{ project_description }}'
+
+    def test_dependency_validation(self):
+        """Test dependency validation."""
+        app = {{ project_name | camel_case }}App()
+
+        # This should not raise an exception for valid Python version
+        try:
+            app._validate_dependencies()
+            # If we get here, validation passed
+            assert True
+        except RuntimeError as e:
+            # If validation fails, make sure it's for the right reason
+            assert "Python" in str(e) and "required" in str(e)
+
+    def test_skill_loading(self):
+        """Test that skills are loaded correctly."""
+        app = {{ project_name | camel_case }}App()
+        app._load_skills()
+
+        assert hasattr(app, 'skills')
+        assert isinstance(app.skills, dict)
+        assert len(app.skills) > 0
+
+        # Check that core skills are present
+        assert 'core' in app.skills
+        assert 'documentation' in app.skills
+
+    def test_input_processing(self):
+        """Test input processing functionality."""
+        app = {{ project_name | camel_case }}App()
+
+        test_input = {'test': 'data', 'number': 42}
+        processed = app._process_input(test_input)
+
+        assert processed == test_input  # Basic implementation should return same data
+
+    def test_main_logic_execution(self):
+        """Test main logic execution."""
+        app = {{ project_name | camel_case }}App()
+
+        test_data = {'input': 'test'}
+        result = app._execute_main_logic(test_data)
+
+        assert 'processed' in result
+        assert 'data' in result
+        assert 'timestamp' in result
+        assert result['processed'] is True
+        assert result['data'] == test_data
+
+    def test_run_method_without_setup(self):
+        """Test run method when setup hasn't been completed."""
+        app = {{ project_name | camel_case }}App()
+        result = app.run({})
+
+        # Should attempt setup and then run
+        assert 'success' in result
+        # Result depends on whether setup succeeds
+
+    @pytest.mark.skip("Requires actual setup to be implemented")
+    def test_full_integration(self):
+        """Test full application integration."""
+        app = {{ project_name | camel_case }}App()
+
+        # Setup first
+        setup_result = app.setup()
+        assert setup_result is True
+
+        # Then run with test data
+        test_data = {'action': 'test', 'payload': {'value': 123}}
+        result = app.run(test_data)
+
+        assert result['success'] is True
+        assert 'result' in result
+        assert 'processing_time' in result
+
+    def test_error_handling(self):
+        """Test error handling in various scenarios."""
+        app = {{ project_name | camel_case }}App()
+
+        # Test with invalid input (empty dict should be fine for basic implementation)
+        result = app.run({})
+
+        # Should return a result dict with success status
+        assert isinstance(result, dict)
+        assert 'success' in result
+
+    def test_documentation_generation(self):
+        """Test documentation generation method."""
+        app = {{ project_name | camel_case }}App()
+
+        # This should not raise an exception
+        try:
+            result = app.generate_documentation()
+            assert isinstance(result, bool)
+        except Exception as e:
+            pytest.fail(f"Documentation generation should not raise exceptions: {e}")
+
+
+class TestApplicationStructure:
+    """Test application file and directory structure."""
+
+    def test_project_structure_exists(self):
+        """Test that required project structure exists."""
+        project_root = Path(__file__).parent.parent
+
+        required_dirs = [
+            project_root / 'src',
+            project_root / 'tests',
+            project_root / '.claude',
+            project_root / 'logs'
+        ]
+
+        for directory in required_dirs:
+            assert directory.exists(), f"Directory {directory} does not exist"
+
+    def test_config_files_exist(self):
+        """Test that configuration files exist."""
+        project_root = Path(__file__).parent.parent
+
+        config_files = [
+            project_root / 'CLAUDE.md',
+            project_root / 'AGENTS.md',
+            project_root / 'README.md',
+            project_root / 'requirements.txt',
+            project_root / '.claude' / 'settings.json'
+        ]
+
+        for config_file in config_files:
+            assert config_file.exists(), f"Config file {config_file} does not exist"
+
+    def test_source_files_exist(self):
+        """Test that source code files exist."""
+        project_root = Path(__file__).parent.parent
+
+        source_files = [
+            project_root / 'src' / 'main.py'
+        ]
+
+        for source_file in source_files:
+            assert source_file.exists(), f"Source file {source_file} does not exist"
+
+
+if __name__ == "__main__":
+    # Run tests when executed directly
+    pytest.main([__file__, "-v"])

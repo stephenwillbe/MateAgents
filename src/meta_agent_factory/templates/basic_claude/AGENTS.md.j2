@@ -1,0 +1,161 @@
+# {{ project_name }} - AGENTS.md
+
+## Agent Overview
+
+This document provides detailed information about the agents, skills, and workflows available in the {{ project_name }} project.
+
+## Available Agents
+
+### Core Agent
+- **Purpose**: Main application logic and coordination
+- **Capabilities**: Primary business logic, workflow management
+- **Dependencies**: Core Python libraries, Claude SDK
+
+### Utility Agents
+- **Data Processing**: Handle data transformation and validation
+- **API Integration**: Manage external service connections
+- **File Operations**: Handle file system interactions
+
+## Skill Inventory
+
+### Core Skills
+{% for skill in skills %}
+- **{{ skill }}**: Basic functionality for {{ skill }} operations
+{% endfor %}
+
+### Custom Skills
+*No custom skills configured yet.*
+
+## Workflow Definitions
+
+### Development Workflow
+1. **Planning**: Define agent requirements and capabilities
+2. **Implementation**: Develop agent logic using Claude tools
+3. **Testing**: Validate agent behavior and edge cases
+4. **Deployment**: Package and deploy the agent
+
+### Execution Workflow
+1. **Input Processing**: Receive and validate input data
+2. **Agent Selection**: Choose appropriate agent for the task
+3. **Execution**: Perform the required operations
+4. **Output Generation**: Create and validate output
+
+## Configuration Reference
+
+### Agent Configuration
+```yaml
+agents:
+  core:
+    enabled: true
+    capabilities:
+      - data_processing
+      - api_integration
+      - file_operations
+
+  utility:
+    enabled: true
+    capabilities:
+      - logging
+      - monitoring
+      - error_handling
+```
+
+### Skill Configuration
+```yaml
+skills:
+  core:
+    permissions:
+      - file_read
+      - file_write
+      - api_call
+
+  data_processing:
+    dependencies:
+      - pandas
+      - numpy
+    permissions:
+      - data_transform
+      - data_validate
+```
+
+## API Reference
+
+### Core Methods
+
+```python
+def process_data(input_data: Dict) -> Dict:
+    """Process input data using configured agents."""
+    pass
+
+def generate_report(data: Dict, format: str = "json") -> str:
+    """Generate report in specified format."""
+    pass
+```
+
+### Utility Methods
+
+```python
+def setup_environment() -> bool:
+    """Setup development environment."""
+    pass
+
+def run_tests() -> Dict:
+    """Run test suite and return results."""
+    pass
+```
+
+## Troubleshooting
+
+### Common Issues
+
+1. **Permission Errors**: Check .claude/settings.json permissions
+2. **Dependency Issues**: Verify requirements.txt is up to date
+3. **Template Errors**: Validate template configurations
+
+### Debug Mode
+
+Enable debug mode for detailed logging:
+
+```bash
+export CLAUDE_DEBUG=true
+python src/main.py
+```
+
+## Performance Optimization
+
+### Memory Management
+- Use appropriate chunking for large data processing
+- Implement caching for frequent operations
+- Monitor memory usage during execution
+
+### Execution Optimization
+- Parallelize independent operations
+- Use appropriate Claude model for each task
+- Implement retry logic for external calls
+
+## Security Considerations
+
+### Authentication
+- Use environment variables for sensitive data
+- Implement proper API key rotation
+- Validate all input data
+
+### Authorization
+- Restrict file system access to necessary paths
+- Validate permission requirements for each operation
+- Implement proper error handling for permission denied scenarios
+
+## Monitoring & Logging
+
+### Log Configuration
+```yaml
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/application.log"
+```
+
+### Metrics Collection
+- Track execution times for performance analysis
+- Monitor error rates for reliability
+- Collect usage statistics for optimization

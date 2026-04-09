@@ -1,0 +1,47 @@
+# Basic Claude Template Configuration
+
+description: "Basic Claude project structure with essential files and configurations"
+
+# Files to generate for this template
+files:
+  - "CLAUDE.md"
+  - "AGENTS.md"
+  - "README.md"
+  - ".claude/settings.json"
+  - ".claude/skills/.gitkeep"
+  - "src/main.py"
+  - "tests/test_main.py"
+  - "requirements.txt"
+  - ".gitignore"
+  - "pyproject.toml"
+
+# Required skills for this template
+required_skills:
+  - "core"
+  - "documentation"
+
+# Optional skills that can be added
+optional_skills:
+  - "testing"
+  - "deployment"
+  - "monitoring"
+
+# Features supported by this template
+features:
+  - "basic_structure"
+  - "documentation"
+  - "testing"
+  - "config_management"
+
+# Default variables for template rendering
+default_variables:
+  python_version: "3.12"
+  claude_version: "4.6"
+  project_type: "claude_agent"
+
+# Template metadata
+metadata:
+  author: "Meta-Agent Factory"
+  version: "1.0.0"
+  created: "2026-04-09"
+  last_updated: "2026-04-09"
