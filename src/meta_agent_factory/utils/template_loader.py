@@ -21,16 +21,27 @@ class TemplateLoader:
         if not templates_path.exists():
             return
 
+        # Load templates from main directory
         for template_file in templates_path.glob("*.yaml"):
-            try:
-                with open(template_file, 'r', encoding='utf-8') as f:
-                    template_data = yaml.safe_load(f)
+            self._load_template_file(template_file)
 
-                template = Template(**template_data)
-                self.templates[template.config.template_name] = template
+        # Load templates from subdirectories
+        for subdir in templates_path.iterdir():
+            if subdir.is_dir():
+                for template_file in subdir.glob("*.yaml"):
+                    self._load_template_file(template_file)
 
-            except Exception as e:
-                print(f"Warning: Failed to load template {template_file}: {e}")
+    def _load_template_file(self, template_file: Path) -> None:
+        """Load a single template file."""
+        try:
+            with open(template_file, 'r', encoding='utf-8') as f:
+                template_data = yaml.safe_load(f)
+
+            template = Template(**template_data)
+            self.templates[template.config.template_name] = template
+
+        except Exception as e:
+            print(f"Warning: Failed to load template {template_file}: {e}")
 
     def get_template(self, template_name: str) -> Optional[Template]:
         """Get a template by name."""

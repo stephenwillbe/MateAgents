@@ -54,3 +54,6 @@ coverage/
 .Trashes
 ehthumbs.db
 Thumbs.db
+# Test files and output
+output/
+test_*.py
