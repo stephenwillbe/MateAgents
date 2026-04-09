@@ -1,0 +1,10 @@
+config:
+  template_name: cli_agent_template
+  agent_type: cli_agent
+  description: "Template for command-line interface agents with task automation"
+  required_fields:
+    agent_name: "Name of the agent"
+    agent_description: "Description of the agent's purpose"
+    dependencies: "List of Python dependencies"
+  default_values:
+    dependencies: ["click", "rich"]

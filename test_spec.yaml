@@ -1,0 +1,22 @@
+agent_type: data_analyst
+name: SalesAnalyzer
+description: "Analyzes sales data and generates comprehensive reports"
+requirements:
+  - name: data_loading
+    description: "Load sales data from CSV files"
+    priority: 1
+  - name: sales_analysis
+    description: "Analyze sales trends and patterns"
+    priority: 1
+  - name: report_generation
+    description: "Generate visual reports and insights"
+    priority: 2
+dependencies:
+  - pandas
+  - matplotlib
+  - seaborn
+  - numpy
+output_formats:
+  - html
+  - json
+  - csv
