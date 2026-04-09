@@ -5,6 +5,7 @@
 This document provides agent-specific guidance for working with the Meta-Agent Factory project.
 
 **New Feature**: Auto-commit hook enabled! Changes will be automatically committed and pushed after each task.
+**Enhanced**: Now with better commit messages showing what files were changed!
 
 ### Quick Start Commands
 
